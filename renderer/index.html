@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'"><title>Mochi · little steps, together</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<main id="world" aria-label="Mochi desktop companion">
+  <div id="pet" data-state="idle"><div id="bubble" role="status"></div><button id="close" aria-label="Send Mochi to the tray">×</button><button id="body" aria-label="Mochi. Click for tasks, or drag to throw."></button><div id="shadow"></div></div>
+  <div id="treat" hidden aria-hidden="true">✦</div>
+  <section id="panel" hidden aria-label="Your task notepad">
+    <div class="binding"><i></i><i></i><i></i><i></i><i></i></div>
+    <header><div class="eyebrow">A LITTLE EVERY DAY</div><button id="panel-close" aria-label="Close notepad">×</button><h1>Little things<span>with Mochi <span class="tiny-paw">✿</span></span></h1><p>Small steps. A little company.</p></header>
+    <div class="progress"><span id="count">0 left</span><span id="encouragement">You’ve got this</span><div><i id="progress-fill"></i></div></div>
+    <form id="add-form"><input id="task-input" maxlength="500" placeholder="What’s on your mind?" aria-label="New task" required><button aria-label="Add task">+</button></form>
+    <div class="date-row"><label for="due-input">A little deadline?</label><input id="due-input" type="datetime-local" aria-label="Optional due time"></div>
+    <ul id="tasks"></ul><div id="empty"><span>☁</span><strong>A soft place to start.</strong><p>Add a little thing. We’ll do it together.</p></div>
+    <footer><button id="feed">✦ Give a treat</button><span id="mood">Feeling cozy</span></footer>
+    <div class="paper-end">ONE PAW IN FRONT OF THE OTHER</div>
+  </section>
+</main><script type="module" src="app.js"></script></body></html>
