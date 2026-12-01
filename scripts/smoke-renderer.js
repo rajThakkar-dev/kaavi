@@ -23,5 +23,43 @@
  const quiet=$('#setting-quiet');quiet.checked=true;quiet.dispatchEvent(new Event('change'));assert(document.body.classList.contains('quiet'),'Persistent quiet');quiet.checked=false;quiet.dispatchEvent(new Event('change'));
  theme.value='peach';theme.dispatchEvent(new Event('change'));$('#settings-toggle').click();
  await new Promise(r=>setTimeout(r,450));data=await window.pet.load();assert(data.tasks.some(t=>t.text===title+' edited'),'Task persistence');assert(typeof require==='undefined','Renderer isolation');
- return {tasks:true,editing:true,undo:true,filters:true,focus:true,break:true,settings:true,persistence:true};
+ const { MusicMode, captureSystemAudio } = await import('./music.js');
+ const audioContext = new AudioContext();
+ await audioContext.resume();
+ const oscillator = audioContext.createOscillator();
+ const destination = audioContext.createMediaStreamDestination();
+ oscillator.frequency.value = 130;
+ oscillator.connect(destination);
+ oscillator.start();
+ const testPet = {
+   el: $('#pet'), state: 'idle', quiet: false,
+   set(state) { this.state = state; }
+ };
+ const music = new MusicMode(testPet, { mode: 'rest' }, data.settings, async () => destination.stream);
+ await music.start();
+ await new Promise(resolve => setTimeout(resolve, 350));
+ assert($('#pet').classList.contains('listening'), 'Audio puts on headphones');
+ assert($('#pet').classList.contains('music-active'), 'Audio drives movement');
+ assert(getComputedStyle($('#pet .headphones')).display !== 'none', 'Headphones rendered');
+ testPet.quiet = true;
+ music.refresh();
+ assert(!$('#pet').classList.contains('listening'), 'Quiet removes headphones');
+ assert(!$('#pet').classList.contains('music-active'), 'Quiet stops music motion');
+ testPet.quiet = false;
+ music.refresh();
+ oscillator.stop();
+ await new Promise(resolve => setTimeout(resolve, 2100));
+ assert(!$('#pet').classList.contains('listening'), 'Silence removes headphones');
+ music.stop();
+ assert(destination.stream.getAudioTracks().every(track => track.readyState === 'ended'), 'Stopping releases capture');
+ await audioContext.close();
+ if (window.pet.musicSupported) {
+   const systemAudio = await captureSystemAudio();
+   assert(systemAudio.getAudioTracks().length > 0, 'Windows loopback audio track exists');
+   assert(systemAudio.getVideoTracks().every(track => track.readyState === 'ended'), 'Screen video immediately stopped');
+   await new Promise(resolve => setTimeout(resolve, 300));
+   assert(systemAudio.getAudioTracks()[0].readyState === 'live', 'Windows audio remains live');
+   systemAudio.getTracks().forEach(track => track.stop());
+ }
+ return {tasks:true,editing:true,undo:true,filters:true,focus:true,break:true,settings:true,persistence:true,music:true};
 })()

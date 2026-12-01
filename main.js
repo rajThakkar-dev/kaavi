@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, screen, Tray, Menu, nativeImage } = require('electron');
+const { app, BrowserWindow, ipcMain, screen, Tray, Menu, nativeImage, desktopCapturer } = require('electron');
 const fs = require('node:fs');
 const path = require('node:path');
 let win, tray, quitting = false;
@@ -15,6 +15,8 @@ function sanitize(value) {
   d.launchAtLogin = !!value.launchAtLogin;
   const s=value.settings||{};
   d.settings={size:['small','medium','large'].includes(s.size)?s.size:'medium',activity:s.activity==='playful'?'playful':'calm',theme:['peach','sage','lavender'].includes(s.theme)?s.theme:'peach',quiet:s.quiet===true};
+  d.settings.musicIntensity = Number.isFinite(s.musicIntensity) ? Math.max(0.2, Math.min(1, s.musicIntensity)) : 0.45;
+  d.settings.musicBounce = s.musicBounce === true;
   for(const [key,fallback,min,max] of [['focusMinutes',25,1,180],['breakMinutes',5,1,60],['panelWidth',400,340,640],['panelHeight',600,400,900]])d.settings[key]=Number.isFinite(s[key])?Math.max(min,Math.min(max,s[key])):fallback;
   const t=value.timer;
   if(t&&['focus','break'].includes(t.mode)&&Number.isFinite(t.remaining)&&Number.isFinite(t.endsAt))d.timer={mode:t.mode,running:t.running===true,remaining:Math.max(0,Math.min(10800000,t.remaining)),endsAt:Math.min(Date.now()+10800000,Math.max(0,t.endsAt))};
@@ -50,6 +52,23 @@ app.whenReady().then(() => {
   const b = bounds();
   win = new BrowserWindow({ ...(linux ? { width: b.width, height: b.height } : b), transparent: true, frame: false, alwaysOnTop: true, hasShadow: false, resizable: false, skipTaskbar: true, focusable: true, show: false, webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, backgroundThrottling: true } });
   win.setAlwaysOnTop(true, 'screen-saver');
+  let audioCaptureDeadline = 0;
+  ipcMain.handle('pet:arm-audio', event => {
+    if (process.platform !== 'win32' || event.sender !== win.webContents) throw new Error('System audio unavailable');
+    audioCaptureDeadline = Date.now() + 10000;
+  });
+  win.webContents.session.setDisplayMediaRequestHandler(async (request, callback) => {
+    if (process.platform !== 'win32' || request.frame !== win.webContents.mainFrame || !request.audioRequested || Date.now() > audioCaptureDeadline) {
+      callback({});
+      return;
+    }
+    audioCaptureDeadline = 0;
+    try {
+      const sources = await desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: 0, height: 0 } });
+      if (!sources.length) { callback({}); return; }
+      callback({ video: sources[0], audio: 'loopback' });
+    } catch { callback({}); }
+  });
   if (process.platform === 'darwin') win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
   if (!linux) win.setIgnoreMouseEvents(true, { forward: true });
   win.loadFile('renderer/index.html');

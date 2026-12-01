@@ -26,6 +26,11 @@ export class Pet {
         <path fill="#523b28" d="M71 87H79V91H75V95H71Z"/>
         <path fill="none" stroke="#523b28" stroke-width="2.5" d="M75 94V98H71V101H67V98M75 98H79V101H83V98"/>
         <g class="arms" fill="#ffdf53" stroke="#bd8e28" stroke-width="2"><path d="M43 103H47V111H55V115H47V111H43Z"/><path d="M107 103H103V111H95V115H103V111H107Z"/></g>
+        <g class="headphones" stroke="#332c42" stroke-width="3">
+          <path fill="none" stroke-width="6" d="M31 82V67H35V59H43V55H107V59H115V67H119V82"/>
+          <path fill="#a59bea" d="M27 75H39V95H27ZM111 75H123V95H111Z"/>
+          <path fill="#d1c9ff" stroke="none" d="M29 78H33V91H29ZM113 78H117V91H113Z"/>
+        </g>
         <path class="tear" fill="#7fbfcf" d="M103 83H107V91H111V99H103V95H99V91H103Z"/>
         <g class="sleep" fill="#785e3c" font-family="monospace"><text x="122" y="49">z</text><text x="132" y="34">Z</text></g>
         <g class="hearts" fill="#ed6556"><path d="M7 36V28H11V24H19V28H23V24H31V28H35V36H31V40H27V44H23V48H19V44H15V40H11V36Z"/><path d="M123 20V14H127V10H131V14H135V10H139V14H143V20H139V24H135V28H131V24H127V20Z"/></g>

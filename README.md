@@ -21,6 +21,14 @@ Use the Focus/Break tabs, then **Start**, **Pause**, or **Reset**. Defaults are 
 
 During focus, Mochi stops autonomous movement and animations, celebrations, speech bubbles, treats and overdue nudges. You can still click or move the pet intentionally. After focus or pause, your own quiet preference is restored. **Calm** is the default activity setting: no wandering or unsolicited nudges. **Playful** restores the original idle activities. **Always quiet** also freezes idle animations outside focus. Settings offer Small/Medium/Large sizes and Peach/Sage/Lavender themes, all stored locally. Give a treat is in this menu and disabled during quiet sessions.
 
+## Music mode (Windows)
+
+Open the gear menu and press **Start** under **Music mode**, then play audio on your PC. Pikachu wears pixel headphones, sways with audio energy and bobs on detected transients. Adjust **Movement intensity** or enable **Extra bounce**. All PC sounds can trigger it, including videos, speech and games. Beat estimation can miss or mistime beats.
+
+Focus and quiet mode pause the motion. Reduced-motion preferences disable dancing. Silence removes the headphones after a short delay. **Stop**, quitting, or sending Pikachu to the tray releases capture. Start Music mode again after bringing Pikachu back. It starts off each time the app launches.
+
+Analysis stays in memory on your PC. Nothing is recorded, uploaded, or replayed. Electron briefly acquires a screen stream to obtain Windows loopback audio, immediately stops its video track, and analyzes only the audio track. No microphone access is used. If the audio device disconnects, start again after choosing a working output device. This release enables system audio Music mode on Windows only.
+
 ## Build and check
 
 ```sh

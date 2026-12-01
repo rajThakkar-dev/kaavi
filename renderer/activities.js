@@ -1,7 +1,7 @@
 export class Activities {
  constructor(pet,physics,store,todo){Object.assign(this,{pet,physics,store,todo});this.lastTouch=Date.now();this.timer=setInterval(()=>this.run(),15000);}
  touch(){this.lastTouch=Date.now();}
- run(){if(this.pet.quiet||this.physics.disabled||this.physics.mode!=='rest'||!this.todo.panel.hidden||Date.now()-this.lastTouch<20000)return;
+ run(){if(this.pet.quiet||this.pet.el?.classList.contains('listening')||this.physics.disabled||this.physics.mode!=='rest'||!this.todo.panel.hidden||Date.now()-this.lastTouch<20000)return;
  if(this.store.data.settings.activity==='calm'){this.pet.set('idle');return;}
  const overdue=this.store.data.tasks.some(t=>!t.done&&t.due&&new Date(t.due)<new Date());if(overdue&&Date.now()-(this.lastNudge||0)>180000){this.lastNudge=Date.now();this.pet.set('sad',3000);this.pet.say('A little thing is waiting for you…');return;}
  const hour=new Date().getHours();if(hour>=22||hour<7||!this.store.data.tasks.length&&Math.random()<.4){this.pet.set('sleeping');return;}

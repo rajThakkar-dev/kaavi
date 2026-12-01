@@ -1,4 +1,59 @@
 /* Pixel edges and warm handheld-game colors, with readable system text. */
+.headphones {
+  display: none;
+}
+
+.listening .headphones {
+  display: block;
+}
+
+.music-active #body {
+  translate: 0 var(--music-lift, 0px);
+  rotate: var(--music-rotation, 0deg);
+}
+
+.music-active .tail {
+  animation: none;
+  transform: rotate(var(--music-tail, 0deg));
+}
+
+.music-settings {
+  margin: 14px 0;
+  padding: 12px;
+  border: 2px solid var(--line);
+  background: var(--paper);
+}
+
+.music-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.music-heading button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.music-settings label {
+  font-size: 11px;
+}
+
+#music-intensity {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.music-bounce {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 :root, body[data-theme=peach] {
   --paper: #fffbea;
   --ink: #443f37;
