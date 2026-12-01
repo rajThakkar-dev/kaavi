@@ -1,8 +1,39 @@
 export class Pet {
   constructor() {
-    this.el = document.querySelector('#pet'); this.body = document.querySelector('#body'); this.state = 'idle';
-    this.body.innerHTML = `<svg viewBox="0 0 150 140" aria-hidden="true"><g class="tail"><path class="fur" d="M115 104 Q150 112 139 82 Q135 75 132 83 Q143 105 115 94"/></g><g class="feet"><ellipse class="fur" cx="53" cy="125" rx="15" ry="8"/><ellipse class="fur" cx="97" cy="125" rx="15" ry="8"/></g><path class="fur" d="M29 65 Q20 20 35 19 L57 36 Q75 30 92 36 L115 19 Q128 22 121 65 Q139 119 103 125 Q75 135 44 125 Q12 119 29 65Z"/><path fill="#eeb7ae" d="M32 31L47 39L33 48ZM110 31L99 39L115 48Z"/><ellipse class="belly" cx="75" cy="105" rx="26" ry="19"/><ellipse class="blush" cx="43" cy="83" rx="11" ry="6"/><ellipse class="blush" cx="107" cy="83" rx="11" ry="6"/><g class="eye"><ellipse fill="var(--ink)" cx="53" cy="70" rx="6" ry="9"/><circle fill="#fffaf1" cx="55" cy="67" r="2"/></g><g class="eye"><ellipse fill="var(--ink)" cx="97" cy="70" rx="6" ry="9"/><circle fill="#fffaf1" cx="99" cy="67" r="2"/></g><path fill="#b77c78" d="M71 80Q75 77 79 80L75 84Z"/><path class="line" d="M75 84Q70 92 65 86M75 84Q80 92 85 86M36 94L42 100M114 94L108 100"/><path class="tear" fill="#a8cdd5" d="M102 80Q112 94 103 94Q96 93 102 80"/><g class="sleep"><text x="109" y="26">z</text><text x="124" y="12">Z</text></g><g class="hearts"><text x="18" y="25" font-size="22">♥</text><text x="117" y="10" font-size="17">♥</text></g><g class="stars"><text x="25" y="18" font-size="22">✦ · ✧ · ✦</text></g><text class="food" x="64" y="96" fill="#bb8c51" font-size="22">✦</text></svg>`;
+    this.el = document.querySelector('#pet');
+    this.body = document.querySelector('#body');
+    this.state = 'idle';
+    this.body.innerHTML = `
+      <svg class="pikachu" viewBox="0 0 150 140" shape-rendering="crispEdges" aria-hidden="true">
+        <g stroke="#523b28" stroke-width="3" stroke-linejoin="miter">
+          <g class="tail">
+            <path fill="#ffce39" d="M111 109H127V93H119V81H131V65H143V87H135V101H139V113H123V123H111Z"/>
+            <path fill="#ab7437" stroke="none" d="M111 109H119V117H127V123H111Z"/>
+          </g>
+          <g class="feet" fill="#ffcc38">
+            <path d="M43 119H61V131H39V127H43Z"/>
+            <path d="M89 119H107V127H111V131H89Z"/>
+          </g>
+          <path fill="#ffd744" d="M43 57H35V37H31V13H39V21H47V37H51V53H99V37H107V21H115V9H123V29H119V45H111V61H115V69H119V93H111V105H107V121H99V125H51V121H43V105H35V93H31V73H35V65H43Z"/>
+        </g>
+        <path fill="#3d332c" d="M31 13H39V21H43V33H35V37H31ZM115 9H123V29H119V33H111V21H115Z"/>
+        <path fill="#ffe77d" d="M43 65H51V61H91V65H99V69H47V77H39V85H35V77H39V69H43Z"/>
+        <path fill="#edb52c" d="M107 97H111V105H107V121H99V125H51V121H95V117H103V105H107Z"/>
+        <path fill="#ffe982" d="M59 107H91V111H99V119H51V111H59Z"/>
+        <g class="eye" fill="#342d29"><path d="M49 73H57V77H61V85H57V89H49V85H45V77H49Z"/><rect fill="#fffdf0" x="49" y="75" width="5" height="5"/></g>
+        <g class="eye" fill="#342d29"><path d="M93 73H101V77H105V85H101V89H93V85H89V77H93Z"/><rect fill="#fffdf0" x="93" y="75" width="5" height="5"/></g>
+        <g class="electric-cheeks" fill="#ef6550"><path d="M37 88H45V92H49V100H37V96H33V92H37Z"/><path d="M105 88H113V92H117V96H113V100H101V92H105Z"/></g>
+        <path fill="#523b28" d="M71 87H79V91H75V95H71Z"/>
+        <path fill="none" stroke="#523b28" stroke-width="2.5" d="M75 94V98H71V101H67V98M75 98H79V101H83V98"/>
+        <g class="arms" fill="#ffdf53" stroke="#bd8e28" stroke-width="2"><path d="M43 103H47V111H55V115H47V111H43Z"/><path d="M107 103H103V111H95V115H103V111H107Z"/></g>
+        <path class="tear" fill="#7fbfcf" d="M103 83H107V91H111V99H103V95H99V91H103Z"/>
+        <g class="sleep" fill="#785e3c" font-family="monospace"><text x="122" y="49">z</text><text x="132" y="34">Z</text></g>
+        <g class="hearts" fill="#ed6556"><path d="M7 36V28H11V24H19V28H23V24H31V28H35V36H31V40H27V44H23V48H19V44H15V40H11V36Z"/><path d="M123 20V14H127V10H131V14H135V10H139V14H143V20H139V24H135V28H131V24H127V20Z"/></g>
+        <g class="stars" fill="#d29d14" font-family="monospace"><text x="30" y="14" font-size="18">✦ · ✧ · ✦</text></g>
+        <g class="food"><rect fill="#ca4746" x="63" y="102" width="20" height="12"/><rect fill="#83a754" x="71" y="98" width="8" height="4"/></g>
+      </svg>`;
   }
+
   set(state, duration = 0) {
     const quietStates = ['happy', 'dancing', 'sleeping', 'stretching', 'eating', 'dizzy'];
     if (this.quiet && quietStates.includes(state)) state = 'idle';

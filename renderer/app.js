@@ -10,7 +10,7 @@ store.data.settings=normalizeSettings(store.data.settings);
 const pet=new Pet();let todo,activities,timer,exiting=false,lastPointer={x:-100,y:-100},interactive=false;
 const physics=new Physics(pet,()=>{activities.touch();todo.toggle();},()=>{store.data.position={x:physics.x,y:physics.y};store.save();},()=>{todo?.position();updateHit();});
 physics.place(store.data.position?.x??innerWidth-240,store.data.position?.y??innerHeight-150);
-function feed(){if(exiting||pet.quiet)return;todo.close();activities?.touch();physics.disabled=false;const treat=document.querySelector('#treat');const x=clamp(physics.x+(physics.x<innerWidth/2?190:-190),20,innerWidth-40);treat.style.left=`${x}px`;treat.style.top=`${innerHeight-35}px`;treat.hidden=false;physics.walk(x-65,()=>{pet.set('eating',2000);setTimeout(()=>{treat.hidden=true;if(pet.quiet)return;pet.set('happy',1500);pet.say('A little snack! Thank you ♥');store.data.mood=Math.min(100,store.data.mood+3);store.save();todo.render();},1700);},110);}
+function feed(){if(exiting||pet.quiet)return;todo.close();activities?.touch();physics.disabled=false;const treat=document.querySelector('#treat');const x=clamp(physics.x+(physics.x<innerWidth/2?190:-190),20,innerWidth-40);treat.style.left=`${x}px`;treat.style.top=`${innerHeight-35}px`;treat.hidden=false;physics.walk(x-65,()=>{pet.set('eating',2000);setTimeout(()=>{treat.hidden=true;if(pet.quiet)return;pet.set('happy',1500);pet.say('Pika pika! Berry happy ♥');store.data.mood=Math.min(100,store.data.mood+3);store.save();todo.render();},1700);},110);}
 todo=new Todo(store,pet,physics,feed);activities=new Activities(pet,physics,store,todo);
 function applySettings(){const s=store.data.settings;document.body.dataset.theme=s.theme;const quiet=s.quiet||!!timer?.focusing;pet.quiet=quiet;document.querySelector('#feed').disabled=quiet;document.body.classList.toggle('quiet',quiet);pet.el.style.setProperty('--pet-scale',({small:.65,medium:.85,large:1})[s.size]);if(quiet){document.querySelector('#treat').hidden=true;if(physics.mode==='walk'){physics.stop();physics.mode='rest';physics.angle=0;physics.draw();}if(physics.mode==='rest')pet.set('idle');}todo.panel.style.width=`${s.panelWidth}px`;todo.panel.style.height=`${s.panelHeight}px`;todo.position();}
 timer=new FocusTimer(store,applySettings);applySettings();
@@ -32,7 +32,7 @@ document.querySelector('#close').onclick=async()=>{if(exiting)return;exiting=tru
 function returnPet(){exiting=false;physics.disabled=false;physics.stop();physics.mode='rest';physics.angle=0;physics.place(physics.x<innerWidth/2?12:innerWidth-162,innerHeight-150);pet.set('happy',1800);pet.say('Missed you! ♥');activities.touch();}
 window.pet.onAction(action=>{if(action==='return')returnPet();else if(action==='feed'){if(exiting)returnPet();feed();}});
 window.pet.onBounds(()=>{physics.place(physics.x,physics.y);todo.position();});window.addEventListener('resize',()=>{physics.place(physics.x,physics.y);todo.position();});
-window.addEventListener('pagehide',()=>store.flush());pet.say('Hi, I’m Mochi. Click me!');
+window.addEventListener('pagehide',()=>store.flush());pet.say('Hi, I’m Pikachu. Click me!');
 
 
 

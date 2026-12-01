@@ -1,7 +1,7 @@
 {
   "name": "kaavi",
-  "version": "1.1.0",
-  "description": "Mochi, a desktop cat and task companion",
+  "version": "1.2.0",
+  "description": "A pixel Pikachu desktop companion with trainer tasks and focus timers",
   "main": "main.js",
   "scripts": {
     "start": "electron .",

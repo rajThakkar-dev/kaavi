@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 let win, tray, quitting = false;
 const linux = process.platform === 'linux';
-const defaults = () => ({ tasks: [], position: null, mood: 65, name: 'Mochi', launchAtLogin: false });
+const defaults = () => ({ tasks: [], position: null, mood: 65, name: 'Pikachu', launchAtLogin: false });
 let data;
 function sanitize(value) {
   const d = defaults();
@@ -32,8 +32,8 @@ function bounds() { return linux ? { x: 0, y: 0, width: 460, height: 620, scaleF
 function bringBack() { win.show(); win.webContents.send('pet:action', 'return'); }
 function buildTray() {
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: 'Bring Mochi back', click: bringBack },
-    { label: 'Give Mochi a berry', click: () => { win.show(); win.webContents.send('pet:action', 'feed'); } },
+    { label: 'Bring Pikachu back', click: bringBack },
+    { label: 'Give Pikachu a berry', click: () => { win.show(); win.webContents.send('pet:action', 'feed'); } },
     { type: 'separator' },
     { label: 'Launch at login', type: 'checkbox', checked: data.launchAtLogin, enabled: process.platform !== 'linux', click: item => { app.setLoginItemSettings({ openAtLogin: item.checked }); save({ ...data, launchAtLogin: item.checked }); } },
     { label: 'Quit', click: () => { quitting = true; app.quit(); } }
@@ -69,7 +69,7 @@ app.whenReady().then(() => {
   win.webContents.on('will-navigate', e => e.preventDefault());
   win.webContents.session.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*'] }, (_, callback) => callback({ cancel: true }));
   const icon = nativeImage.createFromPath(path.join(__dirname, 'assets/tray.png'));
-  tray = new Tray(icon); tray.setToolTip('Mochi · your task companion'); tray.on('double-click', bringBack); buildTray();
+  tray = new Tray(icon); tray.setToolTip('Pikachu · your task companion'); tray.on('double-click', bringBack); buildTray();
   const resize = () => { const next = bounds(); if (!linux) win.setBounds({ x: next.x, y: next.y, width: next.width, height: next.height }); win.webContents.send('pet:bounds', next); };
   screen.on('display-metrics-changed', resize); screen.on('display-added', resize); screen.on('display-removed', resize);
   ipcMain.handle('pet:load', () => data);
