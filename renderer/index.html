@@ -1,17 +1,13 @@
-<!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'"><title>Mochi · little steps, together</title><link rel="stylesheet" href="styles.css"></head>
-<body>
-<main id="world" aria-label="Mochi desktop companion">
-  <div id="pet" data-state="idle"><div id="bubble" role="status"></div><button id="close" aria-label="Send Mochi to the tray">×</button><button id="body" aria-label="Mochi. Click for tasks, or drag to throw."></button><div id="shadow"></div></div>
-  <div id="treat" hidden aria-hidden="true">✦</div>
-  <section id="panel" hidden aria-label="Your task notepad">
-    <div class="binding"><i></i><i></i><i></i><i></i><i></i></div>
-    <header><div class="eyebrow">A LITTLE EVERY DAY</div><button id="panel-close" aria-label="Close notepad">×</button><h1>Little things<span>with Mochi <span class="tiny-paw">✿</span></span></h1><p>Small steps. A little company.</p></header>
-    <div class="progress"><span id="count">0 left</span><span id="encouragement">You’ve got this</span><div><i id="progress-fill"></i></div></div>
-    <form id="add-form"><input id="task-input" maxlength="500" placeholder="What’s on your mind?" aria-label="New task" required><button aria-label="Add task">+</button></form>
-    <div class="date-row"><label for="due-input">A little deadline?</label><input id="due-input" type="datetime-local" aria-label="Optional due time"></div>
-    <ul id="tasks"></ul><div id="empty"><span>☁</span><strong>A soft place to start.</strong><p>Add a little thing. We’ll do it together.</p></div>
-    <footer><button id="feed">✦ Give a treat</button><span id="mood">Feeling cozy</span></footer>
-    <div class="paper-end">ONE PAW IN FRONT OF THE OTHER</div>
-  </section>
-</main><script type="module" src="app.js"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'"><title>Mochi · Tasks</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="workspace.css"></head><body><main id="world" aria-label="Mochi desktop companion">
+<div id="pet" data-state="idle"><div id="bubble" role="status"></div><button id="close" aria-label="Send Mochi to tray">×</button><button id="body" aria-label="Mochi. Click for tasks, or drag to throw."></button><div id="shadow"></div></div><div id="treat" hidden>✦</div>
+<section id="panel" hidden aria-label="Tasks and focus">
+<header><div><h1>Tasks <span id="count">0 remaining</span></h1><span class="companion-label">with Mochi</span></div><div class="header-actions"><button id="pet-mochi" aria-label="Pet Mochi" title="Pet Mochi">♡</button><button id="settings-toggle" aria-label="Pet and timer settings" aria-expanded="false">⚙</button><button id="panel-close" aria-label="Close panel">×</button></div></header>
+<section class="timer-card" aria-label="Focus and break timer"><div class="timer-tabs"><button data-timer="focus" aria-pressed="true">Focus</button><button data-timer="break" aria-pressed="false">Break</button></div><div class="timer-controls"><span id="timer-time" role="timer">25:00</span><button id="timer-toggle" class="primary">Start</button><button id="timer-reset">Reset</button></div><p id="timer-status">Start a distraction-free session</p></section>
+<section id="settings" hidden aria-label="Preferences"><h2>Pet & work preferences</h2><div class="setting-grid"><label>Pet size<select id="setting-size"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select></label><label>Activity<select id="setting-activity"><option value="calm">Calm</option><option value="playful">Playful</option></select></label><label>Theme<select id="setting-theme"><option value="peach">Peach</option><option value="sage">Sage</option><option value="lavender">Lavender</option></select></label><label class="quiet-setting"><input id="setting-quiet" type="checkbox">Always quiet</label><label>Focus (minutes)<input id="setting-focusMinutes" type="number" min="1" max="180"></label><label>Break (minutes)<input id="setting-breakMinutes" type="number" min="1" max="60"></label></div><p>Focus sessions keep Mochi still. Timers are silent and never open this panel automatically.</p><button id="feed">Give a treat</button></section>
+<nav class="view-tabs" aria-label="Task views"><button data-view="all" aria-pressed="true">All</button><button data-view="today" aria-pressed="false">Today</button><button data-view="upcoming" aria-pressed="false">Upcoming</button></nav>
+<form id="add-form"><input id="task-input" maxlength="500" placeholder="Add a task…" aria-label="New task" required><button class="primary" aria-label="Add task">Add</button></form><details class="deadline"><summary>Add deadline</summary><label>Due <input id="due-input" type="datetime-local" aria-label="Optional due time"></label></details>
+<div class="task-scroll"><ul id="tasks" aria-label="Active tasks"></ul><div id="empty"><strong>No tasks here</strong><p>Add a task, or choose another view.</p></div><details id="completed"><summary id="completed-count">Completed (0)</summary><ul id="completed-tasks" aria-label="Completed tasks"></ul></details></div>
+<div id="undo-bar" hidden role="status"><span id="undo-message"></span><button id="undo">Undo</button></div><footer><span id="save-status" role="status">Saved locally</span><span>Enter to add · Esc to close</span></footer>
+</section></main><script type="module" src="app.js"></script></body></html>
+
+
