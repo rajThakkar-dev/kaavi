@@ -1,9 +1,9 @@
 /* Pixel edges and warm handheld-game colors, with readable system text. */
-.headphones {
+.music-accessories {
   display: none;
 }
 
-.listening .headphones {
+.listening .music-accessories {
   display: block;
 }
 
@@ -146,12 +146,24 @@ h1 {
 }
 
 .pikachu .tail {
-  transform-origin: 115px 111px;
-  animation-timing-function: steps(4, end);
+  transform-origin: 166px 274px;
+  animation-timing-function: ease-in-out;
+}
+
+.happy-mouth {
+  display: none;
+}
+
+#pet:is([data-state=happy], [data-state=petted], [data-state=dancing], .music-active) .happy-mouth {
+  display: block;
+}
+
+#pet:is([data-state=happy], [data-state=petted], [data-state=dancing], .music-active) .smile {
+  display: none;
 }
 
 .pikachu .eye {
-  animation-timing-function: steps(2, end);
+  animation-timing-function: ease-in-out;
 }
 
 #bubble {
@@ -203,3 +215,5 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .pikachu * { animation: none !important; }
 }
+
+

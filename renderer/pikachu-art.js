@@ -1,0 +1,70 @@
+// Pixel silhouette and cap proportions follow the supplied trainer reference.
+export default `
+<svg class="pikachu" viewBox="0 0 390 410" shape-rendering="crispEdges" aria-hidden="true">
+  <g stroke="#151914" stroke-width="5" stroke-linejoin="miter">
+    <g class="tail">
+      <path fill="#ffdf00" d="M174 202H144V196H114V190H90V184H66V178H48V166H36V172H30V196H36V214H48V220H150V238H162V250H150V262H138V274H126V286H120V298H150V304H180Z"/>
+      <path fill="#ffbd00" stroke="none" d="M36 178H42V208H60V214H144V220H48V214H36ZM126 286H138V292H156V298H126Z"/>
+    </g>
+    <g class="feet" fill="#ffd800">
+      <path d="M180 354H204V372H192V390H180V384H174V372H168V360Z"/>
+      <path d="M294 354H312V372H324V384H312V390H300V384H288V372H282V360Z"/>
+    </g>
+    <path fill="#ffdf00" d="M180 108H306V114H324V126H336V168H330V210H324V234H330V288H336V312H342V342H336V354H324V366H180V360H168V348H156V330H150V300H156V282H162V240H168V210H174V132H180Z"/>
+    <path fill="#ffdf00" d="M186 90H162V84H132V90H114V96H90V108H102V114H120V120H150V126H180Z"/>
+    <path fill="#ffdf00" d="M324 138H336V162H342V192H348V216H336V210H330V192H324Z"/>
+  </g>
+  <path fill="#101510" d="M114 90V120H102V114H90V108H84V102H96V96H108V90ZM336 186H348V198H354V222H342V216H336Z"/>
+  <path fill="#ffe958" d="M132 90H162V96H180V102H132ZM180 132H186V156H180Z"/>
+  <path fill="#ffb800" d="M324 228H330V288H336V312H342V342H336V354H324V366H180V360H168V348H162V336H174V348H192V354H312V342H324Z"/>
+  <path fill="#ffe839" d="M162 306H174V324H186V336H210V342H300V348H192V342H180V330H168V318H162Z"/>
+  <path fill="#ffc400" d="M228 240H276V246H270V252H234V246H228Z"/>
+  <g class="eye" fill="#101510">
+    <path d="M210 144H222V150H228V162H222V168H210V162H204V150H210Z"/>
+    <rect fill="#fffef4" x="216" y="145" width="6" height="6"/>
+  </g>
+  <g class="eye" fill="#101510">
+    <path d="M300 144H312V150H318V162H312V168H300V162H294V150H300Z"/>
+    <rect fill="#fffef4" x="306" y="145" width="6" height="6"/>
+  </g>
+  <g class="electric-cheeks" fill="#f12c17">
+    <path d="M180 174H198V180H204V204H198V210H180V204H174V180H180Z"/>
+    <path d="M324 180H336V204H324V210H318V186H324Z"/>
+  </g>
+  <path fill="#121810" d="M270 174H282V180H270Z"/>
+  <path class="smile" fill="none" stroke="#121810" stroke-width="4" d="M246 192V198H252V204H264V198H276V204H288V198H294V192"/>
+  <g class="happy-mouth"><path fill="#783c28" d="M252 194H288V206H282V218H264V212H258V206H252Z"/><path fill="#f78468" d="M264 208H282V216H264Z"/></g>
+  <g class="arms" fill="none" stroke="#171c10" stroke-width="4">
+    <path d="M192 222H204V228H216V234H222V246H228V258H234V270H240V294L222 318L204 306L186 288L180 276"/>
+    <path d="M318 222H312V240H306V252H300V264H294V276H288V300L300 318L318 306L330 294"/>
+  </g>
+  <g class="trainer-cap" stroke="#151914" stroke-width="5" stroke-linejoin="miter">
+    <path fill="#fafbf7" d="M186 90V72H192V54H198V42H210V30H222V24H234V18H282V24H300V30H318V36H330V48H342V66H348V108H342V132L324 126L306 114L252 102L216 96Z"/>
+    <path fill="#d1d3cf" stroke="none" d="M330 48H336V60H342V72H348V108H342V126H336V84H330Z"/>
+    <path fill="#ef2514" d="M186 90H204V84H234V90H264V96H282V102H300V108H318V114H330V126H342V144L324 138V132H306V126H288V120H264V114H228V108H204V102H186Z"/>
+    <path fill="#f24428" stroke="none" d="M198 54H204V42H210V36H216V30H222V36H216V48H210V66H204V78H198Z"/>
+    <path fill="#05ad00" stroke="none" d="M270 48H288V54H300V66H306V78H312V96H300V90H282V84H264V78H252V72H270V78H288V72H294V66H282V60H270V66H264V54H270ZM282 90H300V96H282Z"/>
+  </g>
+  <g class="music-accessories">
+    <g class="earphone-wire" fill="none" stroke-linejoin="round">
+      <path stroke="#8c792e" stroke-width="5" d="M174 174V216L186 252L216 300L258 342H294L306 330M342 174V228L324 264L312 288"/>
+      <path stroke="#fffef2" stroke-width="3" d="M174 174V216L186 252L216 300L258 342H294L306 330M342 174V228L324 264L312 288"/>
+    </g>
+    <g class="earbuds" fill="#fffef2" stroke="#827949" stroke-width="2">
+      <path d="M168 162H180V180H176V192H171V180H168ZM336 162H348V180H344V192H339V180H336Z"/>
+    </g>
+    <g class="music-phone" stroke="#17242c" stroke-width="4">
+      <path fill="#647c89" d="M294 276H330V336H294Z"/>
+      <path fill="#8bd0cb" stroke="none" d="M300 282H324V324H300Z"/>
+      <path fill="#204e65" stroke="none" d="M306 282H318V285H306Z"/>
+      <path fill="#fff4cb" stroke="none" d="M309 291L321 300L309 309Z"/>
+      <path stroke="#eef8eb" stroke-width="2" d="M303 315H321M306 330H318"/>
+    </g>
+    <path fill="#ffdf00" stroke="#292b12" stroke-width="3" d="M288 312H300V318H306V330H300V336H288V330H282V318H288Z"/>
+  </g>
+  <path class="tear" fill="#8fd2e2" d="M306 174L315 195V207H303V198H297V189Z"/>
+  <g class="sleep" fill="#786b57"><text x="350" y="138" font-size="32">z</text><text x="364" y="108" font-size="36">Z</text></g>
+  <g class="hearts" fill="#ed6556"><path d="M54 54V36H66V42H72V36H84V54L69 69Z"/><path d="M342 36V18H354V24H360V18H372V36L357 51Z"/></g>
+  <g class="stars" fill="#d29d14"><text x="66" y="30" font-size="32">✦ · ✧ · ✦</text></g>
+  <g class="food"><path fill="#d9543c" d="M240 222H264V246H240Z"/><path fill="#679949" d="M252 216H264V222H252Z"/></g>
+</svg>`;

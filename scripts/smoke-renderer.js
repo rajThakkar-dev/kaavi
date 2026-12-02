@@ -1,6 +1,7 @@
 (async()=>{
  const $=selector=>document.querySelector(selector),assert=(ok,message)=>{if(!ok)throw new Error(message);};
  assert($('#body svg'),'SVG mounted');
+ assert($('#body .trainer-cap'),'Trainer cap mounted');
  $('#panel').hidden=false;
  $('#pet-mochi').click();
  assert($('#pet').dataset.state==='petted','Petting triggers the nuzzle');
@@ -37,10 +38,13 @@
  };
  const music = new MusicMode(testPet, { mode: 'rest' }, data.settings, async () => destination.stream);
  await music.start();
- await new Promise(resolve => setTimeout(resolve, 350));
+ for (let attempt = 0; attempt < 30 && !$('#pet').classList.contains('listening'); attempt++) {
+   await new Promise(resolve => setTimeout(resolve, 100));
+ }
  assert($('#pet').classList.contains('listening'), 'Audio puts on headphones');
  assert($('#pet').classList.contains('music-active'), 'Audio drives movement');
- assert(getComputedStyle($('#pet .headphones')).display !== 'none', 'Headphones rendered');
+ assert(getComputedStyle($('#pet .music-accessories')).display !== 'none', 'Phone and wired earphones rendered');
+ assert($('#pet .music-phone') && $('#pet .earbuds'), 'Phone and earbuds mounted');
  testPet.quiet = true;
  music.refresh();
  assert(!$('#pet').classList.contains('listening'), 'Quiet removes headphones');

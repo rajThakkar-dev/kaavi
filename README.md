@@ -23,9 +23,9 @@ During focus, Mochi stops autonomous movement and animations, celebrations, spee
 
 ## Music mode (Windows)
 
-Open the gear menu and press **Start** under **Music mode**, then play audio on your PC. Pikachu wears pixel headphones, sways with audio energy and bobs on detected transients. Adjust **Movement intensity** or enable **Extra bounce**. All PC sounds can trigger it, including videos, speech and games. Beat estimation can miss or mistime beats.
+Open the gear menu and press **Start** under **Music mode**, then play audio on your PC. Pikachu holds a phone and wears wired earbuds, sways with audio energy and bobs on detected transients. Adjust **Movement intensity** or enable **Extra bounce**. All PC sounds can trigger it, including videos, speech and games. Beat estimation can miss or mistime beats.
 
-Focus and quiet mode pause the motion. Reduced-motion preferences disable dancing. Silence removes the headphones after a short delay. **Stop**, quitting, or sending Pikachu to the tray releases capture. Start Music mode again after bringing Pikachu back. It starts off each time the app launches.
+Focus and quiet mode pause the motion. Reduced-motion preferences disable dancing. Silence removes the phone and earbuds after a short delay. **Stop**, quitting, or sending Pikachu to the tray releases capture. Start Music mode again after bringing Pikachu back. It starts off each time the app launches.
 
 Analysis stays in memory on your PC. Nothing is recorded, uploaded, or replayed. Electron briefly acquires a screen stream to obtain Windows loopback audio, immediately stops its video track, and analyzes only the audio track. No microphone access is used. If the audio device disconnects, start again after choosing a working output device. This release enables system audio Music mode on Windows only.
 
@@ -52,3 +52,4 @@ The smoke test launches a real Electron window using a separate `.smoke-data` st
 ## Manual acceptance checks
 
 Use the real desktop to confirm clicks reach an app underneath transparent areas, then move onto the pet and verify it becomes interactive. Test click versus drag, soft/hard throws, wall stick/slide, task edits and restart persistence, idle sleep/walk, goodbye to tray and return, display-resolution changes and launch at login. Repeat on macOS and Linux; automated checks cannot establish native click routing or cross-platform window behavior.
+

@@ -1,6 +1,6 @@
 {
   "name": "kaavi",
-  "version": "1.3.0",
+  "version": "1.4.1",
   "description": "A pixel Pikachu desktop companion with trainer tasks and focus timers",
   "main": "main.js",
   "scripts": {
