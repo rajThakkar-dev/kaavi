@@ -78,6 +78,27 @@ app.whenReady().then(() => {
         await new Promise(resolve=>setTimeout(resolve,800));
         const checks=await win.webContents.executeJavaScript(fs.readFileSync(path.join(__dirname,'scripts/smoke-renderer.js'),'utf8'), true);
         const image=await win.webContents.capturePage();fs.writeFileSync(path.join(__dirname,'smoke-preview.png'),image.toPNG());
+        if (process.argv.includes('--preview-art')) {
+          win.webContents.setZoomFactor(3);
+          await new Promise(resolve => setTimeout(resolve, 200));
+          await win.webContents.executeJavaScript(`
+            document.querySelector('#panel').hidden = true;
+            document.querySelector('#bubble').style.display = 'none';
+            document.querySelector('#pet').style.transform = 'translate(20px, 20px)';
+            const previewStyle = document.createElement('style');
+            previewStyle.textContent = '#pet { transform: translate(20px, 20px) !important; }';
+            document.head.append(previewStyle);
+            document.querySelector('#body').style.scale = '1';
+            document.querySelector('#pet').dataset.state = 'idle';
+            document.querySelectorAll('#body, #body *').forEach(element => element.style.animation = 'none');
+          `);
+          for (const mode of ['idle', 'earphones']) {
+            await win.webContents.executeJavaScript(`document.querySelector('#pet').classList.toggle('listening', ${mode === 'earphones'});`);
+            await new Promise(resolve => setTimeout(resolve, 200));
+            const preview = await win.webContents.capturePage();
+            fs.writeFileSync(path.join(__dirname, '.smoke-data', `pikachu-${mode}.png`), preview.toPNG());
+          }
+        }
         console.log('SMOKE PASS',JSON.stringify(checks));quitting=true;app.exit(0);
       }catch(error){console.error('SMOKE FAIL',error);quitting=true;app.exit(1);}
     });
@@ -101,4 +122,5 @@ app.whenReady().then(() => {
 app.on('before-quit', () => { quitting = true; });
 app.on('window-all-closed', () => {});
 }
+
 
